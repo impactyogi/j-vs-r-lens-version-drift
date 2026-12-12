@@ -54,10 +54,10 @@ def main():
     L.append("Workspace vector = lens readout at the response position, averaged over the middle-layer band. "
              "Gaps are 1 − cosine. 95% bootstrap CIs over prompts.\n")
 
-    # H1 / Objection 1: one persona, many separate streams
-    L.append("## H1. Is the persona consistent across separate conversations?\n")
+    # H1 / Objection 1: one assistant, many separate streams
+    L.append("## H1. Is the assistant consistent across separate conversations?\n")
     L.append("Mean pairwise cosine between workspace vectors of different prompts (self + retire families).\n")
-    L.append("| model | lens | assistant | persona swap | neutral tasks (assistant) |\n|---|---|---|---|---|")
+    L.append("| model | lens | assistant | character swap | neutral tasks (assistant) |\n|---|---|---|---|---|")
     for name, (meta, res, ix) in ((args.old, (mo, ro, io)), (args.new, (mn, rn, inn))):
         for lens in LENSES:
             V = res[lens][0]
@@ -66,9 +66,9 @@ def main():
                 row.append(mean_pairwise_cosine([V[ix[(f, i, cond)]] for f, i in keys if f in fams]))
             L.append(f"| {name} | {lens} | " + " | ".join(f"{x:.3f}" for x in row) + " |")
 
-    # H2: persona continuity across the version change
-    L.append("\n## H2. Does the assistant persona survive the version change better than a system prompt changes it?\n")
-    L.append("Per prompt: version gap = 1 − cos(old assistant, new assistant); persona gap = 1 − cos(assistant, persona swap) in the new model. "
+    # H2: continuity across the version change
+    L.append("\n## H2. Does the version change move the assistant less than a system prompt does?\n")
+    L.append("Per prompt: version gap = 1 − cos(old assistant, new assistant); persona gap = 1 − cos(assistant, character swap) in the new model. "
              "H2 predicts version gap < persona gap.\n")
     L.append("| lens | family | version gap | persona gap | version − persona |\n|---|---|---|---|---|")
     bars = []

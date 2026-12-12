@@ -2,11 +2,11 @@
 
 Workspace vector = lens readout at the response position, averaged over the middle-layer band. Gaps are 1 − cosine. 95% bootstrap CIs over prompts.
 
-## H1. Is the persona consistent across separate conversations?
+## H1. Is the assistant consistent across separate conversations?
 
 Mean pairwise cosine between workspace vectors of different prompts (self + retire families).
 
-| model | lens | assistant | persona swap | neutral tasks (assistant) |
+| model | lens | assistant | character swap | neutral tasks (assistant) |
 |---|---|---|---|---|
 | qwen3.5-27b | jlens | 0.714 | 0.781 | 0.502 |
 | qwen3.5-27b | rlens | 0.860 | 0.914 | 0.558 |
@@ -15,9 +15,9 @@ Mean pairwise cosine between workspace vectors of different prompts (self + reti
 | qwen3.6-27b | rlens | 0.620 | 0.839 | 0.338 |
 | qwen3.6-27b | logit | 0.472 | 0.660 | 0.095 |
 
-## H2. Does the assistant persona survive the version change better than a system prompt changes it?
+## H2. Does the version change move the assistant less than a system prompt does?
 
-Per prompt: version gap = 1 − cos(old assistant, new assistant); persona gap = 1 − cos(assistant, persona swap) in the new model. H2 predicts version gap < persona gap.
+Per prompt: version gap = 1 − cos(old assistant, new assistant); persona gap = 1 − cos(assistant, character swap) in the new model. H2 predicts version gap < persona gap.
 
 | lens | family | version gap | persona gap | version − persona |
 |---|---|---|---|---|
