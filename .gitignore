@@ -1,0 +1,9 @@
+results/*/*.npz
+results/*/*.npy
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.pem
+.DS_Store

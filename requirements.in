@@ -1,0 +1,8 @@
+# torch>=2.10.0 is required: older torch has a weights_only unpickler flaw (security scan F9).
+torch>=2.10.0
+transformers>=4.57
+accelerate
+huggingface_hub
+safetensors
+numpy
+matplotlib
